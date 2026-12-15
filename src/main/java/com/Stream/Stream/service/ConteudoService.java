@@ -29,7 +29,7 @@ public class ConteudoService {
             return conteudoRepository.findAll();
         }
 
-        return conteudoRepository.findByGenero(genero);
+        return conteudoRepository.findByGeneroContainingIgnoreCase(genero);
     }
 
     public Conteudo cadastrar(Conteudo conteudo) {

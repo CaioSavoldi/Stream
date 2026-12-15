@@ -8,6 +8,6 @@ import com.Stream.Stream.model.Conteudo;
 
 public interface ConteudoRepository extends JpaRepository<Conteudo, Long> {
 
-    List<Conteudo> findByGenero(String genero);
+    List<Conteudo> findByGeneroContainingIgnoreCase(String genero);
 
 }
