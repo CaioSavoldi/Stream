@@ -117,7 +117,7 @@ video (
 
 | Método | Rota | Descrição | Respostas |
 | --- | --- | --- | --- |
-| GET | `/videos` | Lista os vídeos do conteúdo informado em `?conteudoId=` | 200 |
+| GET | `/videos/conteudos` | Lista os vídeos do conteúdo informado em `?conteudoId=` | 200 |
 | GET | `/videos/{id}` | Busca por id | 200, 404 |
 | POST | `/videos?conteudoId=` | Cadastra vídeo no conteúdo | 201, 404 |
 | PUT | `/videos/{id}` | Atualiza titulo, temporada, numero, urlYoutube e fimAberturaSegundos | 200, 404 |
@@ -220,6 +220,36 @@ A API sobe em `http://localhost:8080`.
 # testes
 ./mvnw test
 ```
+
+## Cliente Julia (`scripts/`)
+
+Cliente HTTP opcional para consumir a API sem alterar o backend Java. Usa [HTTP.jl](https://github.com/JuliaWeb/HTTP.jl) para as requisições e [JSON3.jl](https://github.com/quinnj/JSON3.jl) para o JSON.
+
+Pré-requisitos: Julia 1.6+ e a API rodando em `http://localhost:8080`.
+
+```bash
+# instala as dependências declaradas em scripts/Project.toml
+julia --project=scripts -e 'using Pkg; Pkg.instantiate()'
+
+# demo (somente leitura)
+julia --project=scripts scripts/stream_client.jl
+
+# exemplos de CRUD
+julia --project=scripts scripts/stream_client.jl listar
+julia --project=scripts scripts/stream_client.jl criar scripts/exemplos/conteudo.json
+julia --project=scripts scripts/stream_client.jl criar-video 1 scripts/exemplos/video.json
+julia --project=scripts scripts/stream_client.jl progresso 1 120
+julia --project=scripts scripts/stream_client.jl excluir-video 1
+```
+
+`julia --project=scripts scripts/stream_client.jl ajuda` lista todos os comandos. A base da API pode ser trocada com `STREAM_API_URL` (padrão `http://localhost:8080`).
+
+| Arquivo | Função |
+| --- | --- |
+| `stream_client.jl` | Funções de todas as rotas + CLI |
+| `Project.toml` | Dependências (`HTTP`, `JSON3`) |
+| `Manifest.toml` | Versões resolvidas |
+| `exemplos/*.json` | Payloads de exemplo |
 
 ## Dados de exemplo
 
